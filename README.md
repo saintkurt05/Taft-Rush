@@ -9,7 +9,7 @@
 ![Tests](https://img.shields.io/badge/tests-72_passing-12915A)
 ![License](https://img.shields.io/badge/license-MIT-D8262F)
 
-[Run it](#run-it) · [How to play](#how-to-play) · [How it works](#how-it-works) · [Tests](#tests)
+[**Play it in your browser**](https://saintkurt05.github.io/Taft-Rush/) · [Run it](#run-it) · [How to play](#how-to-play) · [How it works](#how-it-works) · [Tests](#tests)
 
 <img src="docs/demo.webp" alt="A short run at night: the commuter switches lanes, jumps barriers and collects peso coins between jeepneys under the LRT-1" width="300">
 
@@ -25,7 +25,9 @@ Most runners count metres. On Taft, distance means nothing, so this one counts *
 
 ## Run it
 
-There is nothing to install or build. You need Python 3, or any other static file server.
+The quickest way is the [live version](https://saintkurt05.github.io/Taft-Rush/), on a phone or a computer.
+
+To run your own copy, there is nothing to install or build. You need Python 3, or any other static file server.
 
 ```sh
 git clone https://github.com/saintkurt05/taft-rush.git
