@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en-PH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Taft Rush</title>
+<meta name="claude:search" content="Taft Rush is a portrait 3-lane endless runner game set on Taft Avenue, Manila. Swipe or use arrow keys to dodge jeepneys, jump barriers and roll under signs while a commute clock counts minutes stuck in traffic and LRT-1 stations go by. Cartoon street art, coins, power-ups and an optional VHS look, in the style of Subway Surfers.">
+<meta name="description" content="Takbo sa Taft! A 3-lane endless runner through Manila traffic.">
+<meta name="theme-color" content="#16181d">
+<meta name="color-scheme" content="only light">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Taft Rush">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='%2316181d'/%3E%3Crect x='6' y='6' width='52' height='52' rx='8' fill='%23d8262f'/%3E%3Cpath d='M15 18h38v12H42v24H30V30H15z' fill='%2316181d'/%3E%3Cpath d='M12 14h38v12H38v24H25V26H12z' fill='%23ffc61a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<svg width="0" height="0" class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z" fill="currentColor"/><path d="M16 8.5q3 3.5 0 7M18.5 5.5q5.5 6.5 0 13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-muted" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z" fill="currentColor"/><path d="M16 9l6 6m0-6l-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M5 4h5v16H5zM14 4h5v16h-5z" fill="currentColor"/></symbol>
+    <symbol id="i-tape" viewBox="0 0 24 24"><path d="M1.5 5h21v14h-21z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="7.5" cy="11.5" r="2.5" fill="currentColor"/><circle cx="16.5" cy="11.5" r="2.5" fill="currentColor"/><path d="M7 16h10v3H7z" fill="currentColor"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M11 2v6h11v8H11v6L1 12z" fill="currentColor"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="#ffcf33" stroke="#16181d" stroke-width="2.5"/><path d="M9.5 18V6.5H13a3.2 3.2 0 0 1 0 6.4H9.5M7 8.5h10M7 11h10" fill="none" stroke="#7a4f00" stroke-width="1.9"/></symbol>
+    <symbol id="i-board" viewBox="0 0 24 24"><path d="M1 8q3 4 6 4h10q3 0 6-4" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><circle cx="7" cy="17" r="2.6" fill="currentColor"/><circle cx="17" cy="17" r="2.6" fill="currentColor"/></symbol>
+    <symbol id="i-magnet" viewBox="0 0 24 24"><path d="M3 3h6v9a3 3 0 0 0 6 0V3h6v9a9 9 0 0 1-18 0z" fill="currentColor"/><path d="M3 7.5h6m6 0h6" stroke="#16181d" stroke-width="2"/></symbol>
+    <symbol id="i-double" viewBox="0 0 24 24"><path d="M2 5h20v14H2z" fill="currentColor"/><text x="12" y="16.5" text-anchor="middle" font-size="12" font-weight="900" font-family="Arial,sans-serif" fill="#16181d">x2</text></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 1l3 7.5 8 .6-6.2 5.2 2 7.9L12 17.9 5.2 22.2l2-7.9L1 9.1l8-.6z" fill="currentColor"/></symbol>
+
+    <g id="w-taft">
+      <path d="M0 0H72V27H50V104H22V27H0Z"/>
+      <path fill-rule="evenodd" d="M88 0H121L144 104H115L112 84H97L94 104H65ZM100 62H109L104.5 30Z"/>
+      <path d="M152 0H213V27H181V41H207V66H181V104H152Z"/>
+      <path d="M218 0H290V27H268V104H240V27H218Z"/>
+    </g>
+    <g id="w-rush">
+      <path fill-rule="evenodd" d="M0 0H43Q68 0 68 29Q68 49 54 57L72 104H42L29 65V104H0ZM29 23H34Q40 23 40 32Q40 41 34 41H29Z"/>
+      <path d="M78 0H107V68Q107 79 114 79Q121 79 121 68V0H150V68Q150 104 114 104Q78 104 78 68Z"/>
+      <path d="M224 32H197Q197 23 191 23Q185 23 185 29Q185 35 198 39Q226 48 226 74Q226 104 192 104Q157 104 157 70H185Q185 81 192 81Q198 81 198 75Q198 68 184 63Q159 54 159 30Q159 0 192 0Q224 0 224 32Z"/>
+      <path d="M234 0H263V38H277V0H306V104H277V65H263V104H234Z"/>
+    </g>
+  </defs>
+</svg>
+
+<!-- Painted boards beside the stage on wide screens -->
+<aside class="side side-l" aria-hidden="true">
+  <b class="plank red">BACLARAN</b><b class="plank yel">TAFT AVE</b><b class="plank blu">QUIRINO</b><b class="plank grn">CENTRAL</b>
+  <i>BARYA LANG PO SA UMAGA</i>
+</aside>
+<aside class="side side-r" aria-hidden="true">
+  <div class="keys">
+    <h3>HOW TO SAKAY</h3>
+    <p><kbd>&larr;</kbd><kbd>&rarr;</kbd><span>LIPAT LANE</span></p>
+    <p><kbd>&uarr;</kbd><span>TALON</span></p>
+    <p><kbd>&darr;</kbd><span>YUKO</span></p>
+    <p><kbd class="w">ESC</kbd><span>PARA MUNA</span></p>
+  </div>
+  <i>GOD BLESS OUR TRIP</i>
+</aside>
+
+<main id="stage">
+  <canvas id="game" aria-label="Taft Rush game view"></canvas>
+
+  <div class="ui" id="ui">
+    <div class="vhs" id="vhs" aria-hidden="true" hidden>
+      <div class="vhs-fringe"></div><div class="vhs-track"></div><div class="vhs-lines"></div>
+      <div class="vhs-stamp"><span class="rec">REC</span><span id="vhs-time"></span></div>
+    </div>
+
+    <!-- HUD -->
+    <section class="hud" id="hud" aria-label="Game status" hidden>
+      <div class="hud-top">
+        <div class="board time-board">
+          <div class="board-cap"><svg><use href="#i-star"/></svg><span>STUCK IN TAFT</span><svg><use href="#i-star"/></svg></div>
+          <div class="time" id="hud-time"><b></b><i></i><b></b><i></i></div>
+        </div>
+        <div class="meter">
+          <div class="meter-score"><small>SCORE</small><span id="hud-score">0</span></div>
+          <div class="meter-coins"><svg><use href="#i-coin"/></svg><span id="hud-coins">0</span></div>
+        </div>
+      </div>
+      <div class="line" id="line">
+        <span class="line-badge"><small>LRT</small>1</span>
+        <span class="line-now" id="st-now"></span>
+        <span class="line-track"><i id="st-bar"></i><em id="st-train"></em></span>
+        <span class="line-next" id="st-next"></span>
+      </div>
+      <div class="hud-row">
+        <div class="pills">
+          <div class="pill p-board" id="p-board" hidden><svg><use href="#i-board"/></svg><span>SKATEBOARD</span><i><u></u></i></div>
+          <div class="pill p-magnet" id="p-magnet" hidden><svg><use href="#i-magnet"/></svg><span>MAGNET</span><i><u></u></i></div>
+          <div class="pill p-double" id="p-double" hidden><svg><use href="#i-double"/></svg><span>EXACT FARE</span><i><u></u></i></div>
+        </div>
+        <div class="combo" id="combo" hidden><b id="combo-x">x1</b><span id="combo-n"></span><i><u id="combo-bar"></u></i></div>
+      </div>
+      <button type="button" class="btn ico corner-l" data-act="mute" aria-label="Mute sound" aria-pressed="false"><svg class="on"><use href="#i-sound"/></svg><svg class="off"><use href="#i-muted"/></svg></button>
+      <button type="button" class="btn ico corner-r" data-act="pause" aria-label="Pause"><svg><use href="#i-pause"/></svg></button>
+      <div class="hint" id="hint" hidden><span class="hint-arrows"><svg class="a-l"><use href="#i-arrow"/></svg><svg class="a-r"><use href="#i-arrow"/></svg></span><p><b id="hint-t"></b><small id="hint-s"></small></p></div>
+    </section>
+
+    <div class="banner" id="banner" hidden><small id="banner-s"></small><b id="banner-t"></b></div>
+
+    <!-- Start -->
+    <section class="screen start" id="s-start" aria-label="Taft Rush start screen">
+      <div class="start-top">
+        <h1 class="logo" aria-label="Taft Rush">
+          <svg viewBox="0 0 360 262" aria-hidden="true">
+            <g class="board-art">
+              <path d="M22 40Q180 4 338 40L345 236Q180 254 15 236Z" fill="#16181d" transform="translate(5 8)"/>
+              <path d="M22 40Q180 4 338 40L345 236Q180 254 15 236Z" fill="#1f56c4" stroke="#16181d" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M31 48Q180 15 329 48L335 228Q180 244 25 228Z" fill="none" stroke="#ffc61a" stroke-width="4"/>
+              <path d="M27 150L333 128L334.5 206Q180 222 25.5 206Z" fill="#d8262f"/>
+              <path d="M27 150L333 128V137L27 159Z" fill="#fff4d6"/>
+            </g>
+            <g transform="translate(43 34) rotate(-3 137 55) scale(.945 1)">
+              <use href="#w-taft" transform="translate(7 9)" fill="#16181d" stroke="#16181d" stroke-width="12" stroke-linejoin="round"/>
+              <use href="#w-taft" fill="#16181d" stroke="#16181d" stroke-width="12" stroke-linejoin="round"/>
+              <use href="#w-taft" fill="#ffc61a"/>
+              <g clip-path="url(#top-half)"><use href="#w-taft" fill="#ffe27a"/></g>
+            </g>
+            <g transform="translate(50 126) rotate(-3 153 50) skewX(-9)">
+              <use href="#w-rush" transform="translate(7 9)" fill="#16181d" stroke="#16181d" stroke-width="13" stroke-linejoin="round"/>
+              <use href="#w-rush" fill="#16181d" stroke="#16181d" stroke-width="13" stroke-linejoin="round"/>
+              <use href="#w-rush" fill="#fff4d6"/>
+              <g clip-path="url(#low-half)"><use href="#w-rush" fill="#ffc9a8"/></g>
+            </g>
+            <clipPath id="top-half"><path d="M-10-10H310V40Q150 60-10 40Z"/></clipPath>
+            <clipPath id="low-half"><path d="M-10 64Q150 50 320 64V120H-10Z"/></clipPath>
+          </svg>
+        </h1>
+        <p class="ribbon">BACLARAN <i></i> VITO CRUZ <i></i> CENTRAL</p>
+        <p class="best" id="best"></p>
+      </div>
+      <div class="start-low">
+        <div class="start-row">
+          <button type="button" class="btn ico" data-act="mute" aria-label="Mute sound" aria-pressed="false"><svg class="on"><use href="#i-sound"/></svg><svg class="off"><use href="#i-muted"/></svg></button>
+          <button type="button" class="btn go" data-act="play" aria-label="Play">LARGA NA!<small>TAP TO PLAY</small></button>
+          <button type="button" class="btn ico tape" data-act="vhs" aria-label="VHS camera effect" aria-pressed="false"><svg><use href="#i-tape"/></svg><small>VHS</small></button>
+        </div>
+        <p class="guide" aria-label="Swipe left or right to change lane, up to jump, down to roll">
+          <b id="guide-how">SWIPE:</b><span><svg class="a-l"><use href="#i-arrow"/></svg><svg class="a-r"><use href="#i-arrow"/></svg>LIPAT</span><span><svg class="a-u"><use href="#i-arrow"/></svg>TALON</span><span><svg class="a-d"><use href="#i-arrow"/></svg>YUKO</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- Pause -->
+    <section class="screen dim" id="s-pause" role="dialog" aria-modal="true" aria-labelledby="pause-h" hidden>
+      <div class="sign">
+        <h2 id="pause-h">PARA MUNA!</h2>
+        <p class="sub">Paused. Hindi ka rin naman aabot.</p>
+        <button type="button" class="btn go" data-act="resume">TULOY<small>RESUME</small></button>
+        <button type="button" class="btn yel" data-act="restart">ULIT SA UMPISA<small>RESTART</small></button>
+        <button type="button" class="btn crm" data-act="menu">BABA NA<small>MENU</small></button>
+        <div class="toggles">
+          <button type="button" class="btn tog" data-act="mute" aria-label="Mute sound" aria-pressed="false"><svg class="on"><use href="#i-sound"/></svg><svg class="off"><use href="#i-muted"/></svg><span data-label="mute">TUNOG ON</span></button>
+          <button type="button" class="btn tog" data-act="vhs" aria-label="VHS camera effect" aria-pressed="false"><svg><use href="#i-tape"/></svg><span data-label="vhs">VHS OFF</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Game over -->
+    <section class="screen dim over" id="s-over" role="dialog" aria-modal="true" aria-labelledby="over-h" hidden>
+      <div class="over-stack">
+        <div class="board over-board">
+          <div class="board-cap" id="over-h"><svg><use href="#i-star"/></svg><span>STUCK IN TAFT FOR:</span><svg><use href="#i-star"/></svg></div>
+          <div class="time" id="over-time"><b></b><i></i><b></b><i></i></div>
+          <span class="stamp" id="over-best" hidden>NEW<br>BEST!</span>
+        </div>
+        <div class="station-sign">
+          <span class="line-badge"><small>LRT</small>1</span>
+          <p><small>FURTHEST STATION:</small><b id="over-st"></b></p>
+        </div>
+        <div class="over-stats">
+          <p><small>SCORE</small><b id="over-score"></b></p>
+          <p><small>BARYA</small><b id="over-coins"></b></p>
+          <p><small>BEST SCORE</small><b id="over-rec"></b></p>
+        </div>
+        <p class="joke" id="over-joke"></p>
+        <button type="button" class="btn go" data-act="replay">SAKAY ULIT!<small>PLAY AGAIN</small></button>
+        <button type="button" class="btn crm slim" data-act="menu">MENU</button>
+      </div>
+    </section>
+
+    <div class="count" id="count" aria-hidden="true" hidden><b id="count-n">3</b></div>
+    <p class="sr" id="live" role="status" aria-live="assertive"></p>
+  </div>
+
+  <div class="oops" id="oops" role="alert" hidden>
+    <b>ONGOING REPAIR</b>
+    <p id="oops-t">Ay, hindi umandar. Paki-refresh ang page.</p>
+    <code id="oops-c" hidden>python3 -m http.server</code>
+  </div>
+  <noscript><div class="oops"><b>NO SCRIPT, NO BIYAHE</b><p>Taft Rush needs JavaScript. Turn it on, tapos i-refresh mo.</p></div></noscript>
+</main>
+
+<script>
+  // Classic script on purpose: it still runs when module loading is blocked.
+  function taftOops(text, code) {
+    document.getElementById('oops').hidden = false;
+    if (text) document.getElementById('oops-t').textContent = text;
+    if (code) document.getElementById('oops-c').hidden = false;
+  }
+  if (location.protocol === 'file:') {
+    taftOops('Browsers block game files opened by double click. Run this inside the taft-rush folder, then open http://localhost:8000', true);
+  }
+</script>
+<script type="module" src="./src/main.js" onerror="taftOops('', location.protocol === 'file:')"></script>
+</body>
+</html>
